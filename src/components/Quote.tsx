@@ -11,7 +11,12 @@ const services = [
 export default function Quote() {
   function send(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const d = Object.fromEntries(new FormData(e.currentTarget));
+    const fd = new FormData(e.currentTarget);
+    const d: Record<string, string> = {};
+    fd.forEach((value, key) => {
+      d[key] = String(value);
+    });
+
     window.open(
       wa(
         `Catering quote request\nName: ${d.name}\nService: ${d.service}\nDate: ${d.date}\nGuests: ${d.guests}\nLocation: ${d.place}`
