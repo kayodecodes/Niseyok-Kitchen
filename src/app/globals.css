@@ -1,0 +1,452 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-forest: #173D2B;
+  --color-ink: #20231F;
+  --color-ivory: #FAF8F2;
+  --color-gold: #C49A55;
+  --color-sage: #DCE5DA;
+
+  --font-display: var(--f-display), Georgia, serif;
+  --font-sans: var(--f-body), system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  --shadow-soft: 0 20px 60px -30px #173d2b40;
+  --shadow-lift: 0 24px 70px -30px #173d2b66;
+  --shadow-gold: 0 10px 30px -12px #c49a55;
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+  font-size: 16px;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "kern", "liga", "calt";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  letter-spacing: 0.003em;
+}
+
+/* ---------- Display typography (Fraunces) ---------- */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.05;
+  text-wrap: balance;
+  font-variation-settings: "SOFT" 30, "WONK" 0, "opsz" 72;
+  font-weight: 600;
+}
+
+h1 {
+  /* At the hero size, Fraunces' quirkiest letterforms shine */
+  font-variation-settings: "SOFT" 40, "WONK" 1, "opsz" 144;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+h2 {
+  font-variation-settings: "SOFT" 30, "WONK" 0, "opsz" 96;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-variation-settings: "SOFT" 30, "WONK" 0, "opsz" 48;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+h4 {
+  font-variation-settings: "SOFT" 30, "WONK" 0, "opsz" 32;
+  letter-spacing: -0.005em;
+}
+
+/* Italic emphasis — for quotes and eyebrows */
+.font-display em,
+blockquote em,
+h1 em,
+h2 em {
+  font-style: italic;
+  font-variation-settings: "SOFT" 60, "WONK" 1, "opsz" 144;
+}
+
+/* Body copy */
+p {
+  text-wrap: pretty;
+  letter-spacing: 0.003em;
+}
+
+/* ---------- Focus + selection ---------- */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+/* Subtle scrollbar */
+@supports (scrollbar-width: thin) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #C49A55aa transparent;
+  }
+}
+
+/* ---------- Layout ---------- */
+.wrap {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* ---------- Eyebrow label ---------- */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 3px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1;
+  border: 1px solid currentColor;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease-out-quart),
+    color 0.2s var(--ease-out-quart),
+    border-color 0.2s var(--ease-out-quart),
+    transform 0.15s var(--ease-out-quart);
+}
+
+.btn:hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-ivory);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-gold {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-ink);
+}
+
+.btn-gold:hover {
+  background: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--color-ivory);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ---------- Form fields ---------- */
+.field {
+  width: 100%;
+  border: 1px solid #20231f33;
+  border-radius: 3px;
+  background: #fff;
+  padding: 0.75rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  transition:
+    border-color 0.2s var(--ease-out-quart),
+    box-shadow 0.2s var(--ease-out-quart);
+}
+
+.field::placeholder {
+  color: #20231f80;
+}
+
+.field:hover {
+  border-color: #20231f66;
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px #c49a554d;
+}
+
+.field:invalid:not(:placeholder-shown) {
+  border-color: #b23a2e;
+}
+
+/* ---------- Cart drawer (native <dialog>) ---------- */
+.drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: none;
+  width: min(28rem, 100%);
+  padding: 0;
+  border: none;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  box-shadow: -24px 0 60px -20px #20231f55;
+  overflow: hidden;
+}
+
+.drawer[open] {
+  animation: drawer-in 0.35s var(--ease-out-expo);
+}
+
+.drawer::backdrop {
+  background: #20231fb3;
+  backdrop-filter: blur(4px);
+}
+
+.drawer[open]::backdrop {
+  animation: backdrop-in 0.25s ease;
+}
+
+.drawer-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.25rem;
+  width: 2.25rem;
+  border-radius: 9999px;
+  border: 1px solid #20231f26;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.drawer-close:hover {
+  background: #20231f0d;
+  border-color: #20231f40;
+}
+
+.drawer-close:active {
+  transform: scale(0.92);
+}
+
+/* ---------- Header / mobile nav ---------- */
+.site-header {
+  transition: box-shadow 0.3s var(--ease-out-quart), background-color 0.3s;
+}
+
+.site-header[data-scrolled="true"] {
+  box-shadow: 0 1px 0 #faf8f21a, 0 12px 32px -20px #00000080;
+}
+
+.burger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  width: 2.75rem;
+  border-radius: 9999px;
+  border: 1px solid #faf8f226;
+  background: #faf8f20d;
+  cursor: pointer;
+  transition: border-color 0.25s, background-color 0.25s, transform 0.15s;
+}
+
+.burger:hover {
+  border-color: #c49a5580;
+  background: #faf8f21a;
+}
+
+.burger:active {
+  transform: scale(0.94);
+}
+
+.burger span {
+  position: absolute;
+  left: 50%;
+  height: 2px;
+  width: 1.25rem;
+  border-radius: 9999px;
+  background: var(--color-ivory);
+  transform: translateX(-50%);
+  transition: transform 0.35s var(--ease-out-expo), opacity 0.2s, width 0.25s;
+}
+
+.burger span:nth-child(1) { transform: translate(-50%, -0.4rem); }
+.burger span:nth-child(2) { transform: translate(-50%, 0); }
+.burger span:nth-child(3) { transform: translate(-50%, 0.4rem); }
+
+.burger:hover span:nth-child(1),
+.burger:hover span:nth-child(3) { width: 1rem; }
+
+.burger[aria-expanded="true"] span:nth-child(1) {
+  transform: translate(-50%, 0) rotate(45deg);
+  width: 1.25rem;
+}
+.burger[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+  transform: translate(-50%, 0) scaleX(0.4);
+}
+.burger[aria-expanded="true"] span:nth-child(3) {
+  transform: translate(-50%, 0) rotate(-45deg);
+  width: 1.25rem;
+}
+
+/* Mobile nav panel */
+.mobile-nav {
+  overflow: hidden;
+  transition: max-height 0.4s var(--ease-out-expo), opacity 0.3s ease;
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mobile-nav[data-open="true"] {
+  max-height: 80vh;
+  opacity: 1;
+  pointer-events: auto;
+  overflow-y: auto;
+}
+
+.mobile-nav a {
+  transition: color 0.2s, background-color 0.2s, transform 0.3s var(--ease-out-expo), opacity 0.3s;
+  opacity: 0;
+  transform: translateY(-0.5rem);
+}
+
+.mobile-nav[data-open="true"] a {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--i, 0) * 45ms + 80ms);
+}
+
+/* ---------- FAQ accordion ---------- */
+details.faq > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.faq > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.faq[open] > summary .faq-icon {
+  transform: rotate(45deg);
+}
+
+details.faq[open] > summary {
+  color: var(--color-gold);
+}
+
+details.faq > div {
+  animation: faq-open 0.3s var(--ease-out-expo);
+}
+
+/* ---------- Floating WhatsApp button ---------- */
+.wa-fab {
+  position: fixed;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem 0.75rem 0.75rem;
+  border-radius: 9999px;
+  background: #25D366;
+  color: #fff;
+  box-shadow: 0 10px 40px -10px #25d366;
+  outline: 1px solid #0000000d;
+  transition:
+    transform 0.4s var(--ease-out-expo),
+    opacity 0.4s var(--ease-out-expo),
+    box-shadow 0.3s;
+}
+
+.wa-fab:hover {
+  box-shadow: 0 14px 44px -10px #25d366;
+  transform: translateY(-2px);
+}
+
+.wa-fab:active {
+  transform: scale(0.96);
+}
+
+.wa-fab[data-show="false"] {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  pointer-events: none;
+}
+
+.wa-fab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #25D366;
+  opacity: 0.55;
+  z-index: -1;
+  animation: ping-slow 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* ---------- Misc ---------- */
+.plate {
+  animation: fade 0.5s ease;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes drawer-in {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: scale(1.03); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes faq-open {
+  from { opacity: 0; transform: translateY(-0.25rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ping-slow {
+  0%   { transform: scale(1);   opacity: 0.55; }
+  80%, 100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .wa-fab::before { animation: none; opacity: 0; }
+}
